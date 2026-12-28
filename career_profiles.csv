@@ -1,0 +1,8 @@
+role,domain,skills,education,interests,description
+BI Analyst,Data & Analytics,"SQL, Excel, Power BI, Tableau, data visualization, dashboards, communication",Bachelors,"business, visualization, reporting","Builds dashboards and translates business data into decisions."
+Data Analyst,Data & Analytics,"SQL, Python, Excel, statistics, pandas, data cleaning, visualization",Bachelors,"analysis, problem solving, business","Finds patterns in data and communicates actionable insights."
+Product Analyst,Product & Analytics,"SQL, Python, statistics, experimentation, A/B testing, product metrics, visualization",Bachelors,"products, experimentation, user behavior","Uses product data and experiments to improve user experiences."
+Analytics Engineer,Data Engineering,"SQL, Python, dbt, data modeling, ETL, Git, cloud",Bachelors,"engineering, systems, analytics","Transforms raw data into reliable analytical datasets."
+Data Engineer,Data Engineering,"Python, SQL, ETL, Spark, Airflow, cloud, data modeling",Bachelors,"engineering, infrastructure, automation","Builds and maintains scalable data pipelines and platforms."
+Data Scientist,AI & Machine Learning,"Python, SQL, statistics, machine learning, scikit-learn, pandas, visualization",Masters,"research, prediction, mathematics","Builds statistical and machine-learning models from data."
+Machine Learning Engineer,AI & Machine Learning,"Python, machine learning, scikit-learn, TensorFlow, APIs, Docker, cloud",Bachelors,"AI, software, automation","Deploys and maintains machine-learning systems in production."

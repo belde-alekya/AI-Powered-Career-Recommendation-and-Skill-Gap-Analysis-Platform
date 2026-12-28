@@ -1,0 +1,324 @@
+{
+  "data_source": "included demo profiles (Kaggle data not installed)",
+  "results": [
+    {
+      "example": 1,
+      "input_skills": [
+        "Python",
+        "SQL",
+        "Excel",
+        "Pandas",
+        "statistics"
+      ],
+      "recommendations": [
+        {
+          "role": "Data Analyst",
+          "domain": "Data & Analytics",
+          "score": 72.1,
+          "matched": [
+            "excel",
+            "pandas",
+            "python",
+            "sql",
+            "statistics"
+          ],
+          "missing": [
+            "data cleaning",
+            "visualization"
+          ],
+          "description": "Finds patterns in data and communicates actionable insights.",
+          "required_count": 7,
+          "match_count": 5
+        },
+        {
+          "role": "Data Scientist",
+          "domain": "AI & Machine Learning",
+          "score": 50.7,
+          "matched": [
+            "pandas",
+            "python",
+            "sql",
+            "statistics"
+          ],
+          "missing": [
+            "machine learning",
+            "scikit-learn",
+            "visualization"
+          ],
+          "description": "Builds statistical and machine-learning models from data.",
+          "required_count": 7,
+          "match_count": 4
+        },
+        {
+          "role": "Product Analyst",
+          "domain": "Product & Analytics",
+          "score": 39.3,
+          "matched": [
+            "python",
+            "sql",
+            "statistics"
+          ],
+          "missing": [
+            "a/b testing",
+            "experimentation",
+            "product metrics",
+            "visualization"
+          ],
+          "description": "Uses product data and experiments to improve user experiences.",
+          "required_count": 7,
+          "match_count": 3
+        },
+        {
+          "role": "BI Analyst",
+          "domain": "Data & Analytics",
+          "score": 32.9,
+          "matched": [
+            "excel",
+            "sql"
+          ],
+          "missing": [
+            "communication",
+            "dashboards",
+            "data visualization",
+            "power bi",
+            "tableau"
+          ],
+          "description": "Builds dashboards and translates business data into decisions.",
+          "required_count": 7,
+          "match_count": 2
+        },
+        {
+          "role": "Analytics Engineer",
+          "domain": "Data Engineering",
+          "score": 27.9,
+          "matched": [
+            "python",
+            "sql"
+          ],
+          "missing": [
+            "cloud",
+            "data modeling",
+            "dbt",
+            "etl",
+            "git"
+          ],
+          "description": "Transforms raw data into reliable analytical datasets.",
+          "required_count": 7,
+          "match_count": 2
+        }
+      ]
+    },
+    {
+      "example": 2,
+      "input_skills": [
+        "SQL",
+        "Excel",
+        "Power BI",
+        "Tableau"
+      ],
+      "recommendations": [
+        {
+          "role": "BI Analyst",
+          "domain": "Data & Analytics",
+          "score": 65.7,
+          "matched": [
+            "excel",
+            "power bi",
+            "sql",
+            "tableau"
+          ],
+          "missing": [
+            "communication",
+            "dashboards",
+            "data visualization"
+          ],
+          "description": "Builds dashboards and translates business data into decisions.",
+          "required_count": 7,
+          "match_count": 4
+        },
+        {
+          "role": "Data Analyst",
+          "domain": "Data & Analytics",
+          "score": 32.9,
+          "matched": [
+            "excel",
+            "sql"
+          ],
+          "missing": [
+            "data cleaning",
+            "pandas",
+            "python",
+            "statistics",
+            "visualization"
+          ],
+          "description": "Finds patterns in data and communicates actionable insights.",
+          "required_count": 7,
+          "match_count": 2
+        },
+        {
+          "role": "Product Analyst",
+          "domain": "Product & Analytics",
+          "score": 16.4,
+          "matched": [
+            "sql"
+          ],
+          "missing": [
+            "a/b testing",
+            "experimentation",
+            "product metrics",
+            "python",
+            "statistics",
+            "visualization"
+          ],
+          "description": "Uses product data and experiments to improve user experiences.",
+          "required_count": 7,
+          "match_count": 1
+        },
+        {
+          "role": "Analytics Engineer",
+          "domain": "Data Engineering",
+          "score": 16.4,
+          "matched": [
+            "sql"
+          ],
+          "missing": [
+            "cloud",
+            "data modeling",
+            "dbt",
+            "etl",
+            "git",
+            "python"
+          ],
+          "description": "Transforms raw data into reliable analytical datasets.",
+          "required_count": 7,
+          "match_count": 1
+        },
+        {
+          "role": "Data Engineer",
+          "domain": "Data Engineering",
+          "score": 16.4,
+          "matched": [
+            "sql"
+          ],
+          "missing": [
+            "airflow",
+            "cloud",
+            "data modeling",
+            "etl",
+            "python",
+            "spark"
+          ],
+          "description": "Builds and maintains scalable data pipelines and platforms.",
+          "required_count": 7,
+          "match_count": 1
+        }
+      ]
+    },
+    {
+      "example": 3,
+      "input_skills": [
+        "Python",
+        "SQL",
+        "machine learning",
+        "scikit-learn"
+      ],
+      "recommendations": [
+        {
+          "role": "Data Scientist",
+          "domain": "AI & Machine Learning",
+          "score": 60.7,
+          "matched": [
+            "machine learning",
+            "python",
+            "scikit-learn",
+            "sql"
+          ],
+          "missing": [
+            "pandas",
+            "statistics",
+            "visualization"
+          ],
+          "description": "Builds statistical and machine-learning models from data.",
+          "required_count": 7,
+          "match_count": 4
+        },
+        {
+          "role": "Machine Learning Engineer",
+          "domain": "AI & Machine Learning",
+          "score": 44.3,
+          "matched": [
+            "machine learning",
+            "python",
+            "scikit-learn"
+          ],
+          "missing": [
+            "apis",
+            "cloud",
+            "docker",
+            "tensorflow"
+          ],
+          "description": "Deploys and maintains machine-learning systems in production.",
+          "required_count": 7,
+          "match_count": 3
+        },
+        {
+          "role": "Data Analyst",
+          "domain": "Data & Analytics",
+          "score": 27.9,
+          "matched": [
+            "python",
+            "sql"
+          ],
+          "missing": [
+            "data cleaning",
+            "excel",
+            "pandas",
+            "statistics",
+            "visualization"
+          ],
+          "description": "Finds patterns in data and communicates actionable insights.",
+          "required_count": 7,
+          "match_count": 2
+        },
+        {
+          "role": "Product Analyst",
+          "domain": "Product & Analytics",
+          "score": 27.9,
+          "matched": [
+            "python",
+            "sql"
+          ],
+          "missing": [
+            "a/b testing",
+            "experimentation",
+            "product metrics",
+            "statistics",
+            "visualization"
+          ],
+          "description": "Uses product data and experiments to improve user experiences.",
+          "required_count": 7,
+          "match_count": 2
+        },
+        {
+          "role": "Analytics Engineer",
+          "domain": "Data Engineering",
+          "score": 27.9,
+          "matched": [
+            "python",
+            "sql"
+          ],
+          "missing": [
+            "cloud",
+            "data modeling",
+            "dbt",
+            "etl",
+            "git"
+          ],
+          "description": "Transforms raw data into reliable analytical datasets.",
+          "required_count": 7,
+          "match_count": 2
+        }
+      ]
+    }
+  ]
+}
