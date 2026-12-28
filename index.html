@@ -1,17 +1,899 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Career Recommendation Platform</title>
-<style>
-:root{--ink:#172033;--muted:#64748b;--line:#e2e8f0;--blue:#3157d5;--bg:#f5f7fb}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 Arial,sans-serif;color:var(--ink)}header{background:#14234a;color:white;padding:30px max(5%,calc((100% - 1100px)/2))}header h1{margin:0 0 7px;font-size:26px}header p{margin:0;color:#d6def5}.wrap{max-width:1100px;margin:28px auto;padding:0 18px}.grid{display:grid;grid-template-columns:340px 1fr;gap:20px}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:22px;box-shadow:0 4px 18px #1d35570a}.card h2{font-size:18px;margin:0 0 16px}label{display:block;font-weight:600;margin:14px 0 6px}textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:11px;font:inherit}textarea{min-height:90px}button{margin-top:17px;background:var(--blue);color:white;border:0;border-radius:8px;padding:12px 18px;font-weight:700;cursor:pointer;width:100%}.hint,.muted{color:var(--muted);font-size:13px}.source{display:inline-block;background:#edf2ff;color:#2946a8;border-radius:20px;padding:5px 10px;font-size:12px}.result{border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}.result h3{margin:0;font-size:17px}.score{font-size:23px;font-weight:800;color:var(--blue)}.bar{height:8px;background:#e9eef8;border-radius:9px;overflow:hidden;margin:7px 0 12px}.bar span{display:block;height:100%;background:#4169e1}.tags{display:flex;flex-wrap:wrap;gap:6px}.tag{font-size:12px;padding:4px 8px;border-radius:20px;background:#eaf7ef;color:#166534}.missing{background:#fff2e8;color:#9a3412}.popular{display:flex;flex-wrap:wrap;gap:8px}.popular span{background:#f1f5f9;border:1px solid var(--line);padding:6px 9px;border-radius:8px;font-size:13px}.empty{padding:30px;text-align:center;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;margin:24px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
-</style></head><body>
-<header><h1>AI-Powered Career Recommendation</h1><p>Explore career paths, compare your skills, and plan your next learning steps.</p></header>
-<div class="wrap"><div class="grid"><section class="card"><h2>Your profile</h2><form method="post">
-<label for="skills">Your skills (comma-separated)</label><textarea id="skills" name="skills" placeholder="Python, SQL, Excel, Pandas" required>{{ user_skills }}</textarea><div class="hint">Use technical or transferable skills.</div>
-<label for="interests">Interests (comma-separated)</label><input id="interests" name="interests" value="{{ interests }}" placeholder="analysis, business, AI" style="width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px">
-<label for="education">Education</label><select id="education" name="education"><option {% if education=='High School' %}selected{% endif %}>High School</option><option {% if education=='Diploma' %}selected{% endif %}>Diploma</option><option {% if education=='Bachelors' %}selected{% endif %}>Bachelors</option><option {% if education=='Masters' %}selected{% endif %}>Masters</option><option {% if education=='PhD' %}selected{% endif %}>PhD</option></select>
-<button type="submit">Analyze my career fit</button></form></section>
-<section class="card"><h2>Career recommendations</h2><p class="muted">Ranked by skill coverage, interest alignment, and education fit.</p>
-{% if results %}{% for r in results %}<article class="result"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><div><h3>{{ loop.index }}. {{ r.role }}</h3><div class="muted">{{ r.domain }} · {{ r.description }}</div></div><div class="score">{{ r.score }}%</div></div><div class="bar"><span style="width:{{ r.score }}%"></span></div><p><b>Matched skills ({{ r.match_count }}):</b></p><div class="tags">{% for s in r.matched %}<span class="tag">{{ s }}</span>{% else %}<span class="muted">No direct matches yet</span>{% endfor %}</div><p><b>Skills to develop ({{ r.missing|length }}):</b></p><div class="tags">{% for s in r.missing %}<span class="tag missing">{{ s }}</span>{% else %}<span class="tag">All listed skills matched</span>{% endfor %}</div></article>{% endfor %}{% else %}<div class="empty">Enter your skills and select “Analyze my career fit” to see your recommendations.</div>{% endif %}
-</section></div>
-<section class="card" style="margin-top:20px"><h2>Most common skills in the loaded dataset</h2><p class="muted">Data source: <span class="source">{{ data_source }}</span> · {{ total_rows }} skill records</p><div class="popular">{% for s in popular %}<span><b>{{ s.skill }}</b> · {{ s.vacancies }} vacancies</span>{% else %}<span>No skills found.</span>{% endfor %}</div></section>
-<footer>Decision-support prototype only. Recommendations are indicative, not a guarantee of employment.</footer></div></body></html>
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Career Recommendation Platform</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================
+           GLOBAL STYLES
+        ========================== */
+
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --secondary: #818cf8;
+            --background: #f4f6fc;
+            --white: #ffffff;
+            --text: #172033;
+            --muted: #64748b;
+            --border: #e5e7eb;
+            --green: #15803d;
+            --green-bg: #dcfce7;
+            --orange: #c2410c;
+            --orange-bg: #ffedd5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* =========================
+           HEADER
+        ========================== */
+
+        header {
+            background: linear-gradient(
+                135deg,
+                #172554,
+                #3730a3,
+                #4f46e5
+            );
+
+            color: white;
+            padding: 38px 7%;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            font-size: 23px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.7px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #dbeafe;
+            font-size: 15px;
+        }
+
+        .header-badge {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 6px 13px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.13);
+            color: #e0e7ff;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* =========================
+           MAIN CONTAINER
+        ========================== */
+
+        .container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        /* =========================
+           CARDS
+        ========================== */
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(15,23,42,0.04);
+        }
+
+        .card-header {
+            margin-bottom: 22px;
+        }
+
+        .card-header h2 {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .card-header p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .section-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background: #eef2ff;
+            color: var(--primary);
+            border-radius: 10px;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        /* =========================
+           FORM
+        ========================== */
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        textarea,
+        input,
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d8deea;
+            border-radius: 9px;
+            outline: none;
+            background: #fbfcff;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        textarea {
+            min-height: 105px;
+            resize: vertical;
+        }
+
+        textarea:focus,
+        input:focus,
+        select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79,70,229,0.10);
+            background: white;
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        /* =========================
+           BUTTON
+        ========================== */
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--primary-dark)
+            );
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(79,70,229,0.25);
+        }
+
+        /* =========================
+           RECOMMENDATION SECTION
+        ========================== */
+
+        .recommendation-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .recommendation-heading h2 {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .live-badge {
+            background: #dcfce7;
+            color: #166534;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .recommendation-subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        /* =========================
+           RESULT CARDS
+        ========================== */
+
+        .result-card {
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 20px;
+            margin-bottom: 16px;
+            transition: 0.25s;
+        }
+
+        .result-card:hover {
+            border-color: #a5b4fc;
+            box-shadow: 0 6px 18px rgba(79,70,229,0.07);
+            transform: translateY(-2px);
+        }
+
+        .result-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .career-name {
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .career-domain {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .score {
+            color: var(--primary);
+            font-size: 25px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .score-label {
+            color: var(--muted);
+            font-size: 10px;
+            text-align: right;
+        }
+
+        /* =========================
+           PROGRESS BAR
+        ========================== */
+
+        .progress-container {
+            margin: 15px 0 18px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 7px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 9px;
+            background: #e9edfa;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                #6366f1,
+                #4f46e5
+            );
+            border-radius: 20px;
+        }
+
+        /* =========================
+           SKILL TAGS
+        ========================== */
+
+        .skill-section {
+            margin-top: 15px;
+        }
+
+        .skill-title {
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .skill-tag {
+            padding: 5px 10px;
+            font-size: 11px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .matched {
+            background: var(--green-bg);
+            color: var(--green);
+        }
+
+        .missing {
+            background: var(--orange-bg);
+            color: var(--orange);
+        }
+
+        /* =========================
+           EMPTY STATE
+        ========================== */
+
+        .empty-state {
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state h3 {
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .empty-state p {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* =========================
+           POPULAR SKILLS
+        ========================== */
+
+        .popular-section {
+            margin-top: 24px;
+        }
+
+        .popular-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .popular-heading h2 {
+            font-size: 19px;
+        }
+
+        .source {
+            display: inline-block;
+            background: #eef2ff;
+            color: #3730a3;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .popular-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .popular-skill {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 9px 13px;
+            font-size: 12px;
+            color: #334155;
+        }
+
+        .popular-skill b {
+            color: var(--primary-dark);
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            padding: 25px 10px;
+        }
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================== */
+
+        @media (max-width: 850px) {
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 30px 6%;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .container {
+                padding: 0 12px;
+                margin-top: 20px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .result-top {
+                gap: 8px;
+            }
+
+            .score {
+                font-size: 21px;
+            }
+
+            .recommendation-heading h2 {
+                font-size: 17px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header>
+        <div class="header-content">
+
+            <div class="logo">
+                <div class="logo-icon">✦</div>
+                <span style="font-weight:700;">CareerAI</span>
+            </div>
+
+            <h1>AI-Powered Career Recommendation</h1>
+
+            <p>
+                Discover your ideal career path, analyze your skills,
+                and identify opportunities for professional growth.
+            </p>
+
+            <div class="header-badge">
+                ✨ Smart Career Guidance Platform
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="container">
+
+        <div class="dashboard">
+
+            <!-- PROFILE FORM -->
+
+            <section class="card">
+
+                <div class="card-header">
+
+                    <div class="section-icon">👤</div>
+
+                    <h2>Your Profile</h2>
+
+                    <p>
+                        Enter your background to discover suitable careers.
+                    </p>
+
+                </div>
+
+                <form method="POST">
+
+                    <div class="form-group">
+
+                        <label for="skills">
+                            Your Skills
+                        </label>
+
+                        <textarea
+                            id="skills"
+                            name="skills"
+                            placeholder="Python, SQL, Excel, Pandas..."
+                            required
+                        >{{ user_skills }}</textarea>
+
+                        <div class="hint">
+                            Separate multiple skills using commas.
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="interests">
+                            Your Interests
+                        </label>
+
+                        <input
+                            type="text"
+                            id="interests"
+                            name="interests"
+                            value="{{ interests }}"
+                            placeholder="Data analysis, AI, business..."
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="education">
+                            Education Level
+                        </label>
+
+                        <select id="education" name="education">
+
+                            <option value="High School"
+                                {% if education == 'High School' %}selected{% endif %}>
+                                High School
+                            </option>
+
+                            <option value="Diploma"
+                                {% if education == 'Diploma' %}selected{% endif %}>
+                                Diploma
+                            </option>
+
+                            <option value="Bachelors"
+                                {% if education == 'Bachelors' %}selected{% endif %}>
+                                Bachelor's Degree
+                            </option>
+
+                            <option value="Masters"
+                                {% if education == 'Masters' %}selected{% endif %}>
+                                Master's Degree
+                            </option>
+
+                            <option value="PhD"
+                                {% if education == 'PhD' %}selected{% endif %}>
+                                PhD
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button type="submit" class="submit-btn">
+                        ✨ Analyze My Career Fit
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- CAREER RECOMMENDATIONS -->
+
+            <section class="card">
+
+                <div class="recommendation-heading">
+
+                    <h2>Career Recommendations</h2>
+
+                    <span class="live-badge">
+                        AI Powered
+                    </span>
+
+                </div>
+
+                <p class="recommendation-subtitle">
+                    Discover career opportunities based on skill coverage,
+                    interest alignment, and education fit.
+                </p>
+
+
+                {% if results %}
+
+                    {% for r in results %}
+
+                        <article class="result-card">
+
+                            <div class="result-top">
+
+                                <div>
+
+                                    <h3 class="career-name">
+                                        {{ loop.index }}. {{ r.role }}
+                                    </h3>
+
+                                    <p class="career-domain">
+                                        {{ r.domain }} · {{ r.description }}
+                                    </p>
+
+                                </div>
+
+                                <div>
+
+                                    <div class="score">
+                                        {{ r.score }}%
+                                    </div>
+
+                                    <div class="score-label">
+                                        Match Score
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- MATCH PROGRESS -->
+
+                            <div class="progress-container">
+
+                                <div class="progress-info">
+
+                                    <span>Career Compatibility</span>
+
+                                    <span>{{ r.score }}%</span>
+
+                                </div>
+
+                                <div class="progress-bar">
+
+                                    <div
+                                        class="progress-fill"
+                                        style="width: {{ r.score }}%;"
+                                    ></div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- MATCHED SKILLS -->
+
+                            <div class="skill-section">
+
+                                <p class="skill-title">
+                                    ✓ Matched Skills ({{ r.match_count }})
+                                </p>
+
+                                <div class="skill-tags">
+
+                                    {% for s in r.matched %}
+
+                                        <span class="skill-tag matched">
+                                            {{ s }}
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="hint">
+                                            No direct matches yet.
+                                        </span>
+
+                                    {% endfor %}
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- MISSING SKILLS -->
+
+                            <div class="skill-section">
+
+                                <p class="skill-title">
+                                    + Skills to Develop ({{ r.missing|length }})
+                                </p>
+
+                                <div class="skill-tags">
+
+                                    {% for s in r.missing %}
+
+                                        <span class="skill-tag missing">
+                                            {{ s }}
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="skill-tag matched">
+                                            All listed skills matched
+                                        </span>
+
+                                    {% endfor %}
+
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">🎯</div>
+
+                        <h3>Your Career Journey Starts Here!</h3>
+
+                        <p>
+                            Enter your skills, interests, and education
+                            to receive personalized career recommendations.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+
+
+        <!-- POPULAR DATASET SKILLS -->
+
+        <section class="card popular-section">
+
+            <div class="card-header">
+
+                <div class="popular-heading">
+
+                    <h2>📊 Popular Skills in Dataset</h2>
+
+                    <span class="source">
+                        {{ data_source }}
+                    </span>
+
+                </div>
+
+                <p>
+                    Explore frequently requested skills from the loaded dataset.
+                    Total records: {{ total_rows }}
+                </p>
+
+            </div>
+
+
+            <div class="popular-skills">
+
+                {% for s in popular %}
+
+                    <div class="popular-skill">
+
+                        <b>{{ s.skill }}</b>
+
+                        <span>
+                            · {{ s.vacancies }} vacancies
+                        </span>
+
+                    </div>
+
+                {% else %}
+
+                    <p class="muted">
+                        No skills found in the dataset.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <p>
+                © 2026 CareerAI | AI-Powered Career Recommendation Platform
+            </p>
+
+            <p>
+                Decision-support prototype only.
+                Recommendations are indicative and do not guarantee employment.
+            </p>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>
+```
