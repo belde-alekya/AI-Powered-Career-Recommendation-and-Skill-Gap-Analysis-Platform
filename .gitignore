@@ -1,0 +1,31 @@
+# Python virtual environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Secrets and local configuration — NEVER commit credentials
+.env
+.env.*
+!.env.example
+kaggle.json
+kaggle*.json
+.kaggle/
+*.pem
+*.key
+
+# Local datasets downloaded from Kaggle (check dataset license before sharing)
+data/raw/*
+!data/raw/.gitkeep
+
+# Generated outputs
+outputs/*.csv
+outputs/*.json
+outputs/figures/*.png
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
